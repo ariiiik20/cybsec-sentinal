@@ -1,3 +1,29 @@
+# Dependencies
+node_modules
+package-lock.json
+bun.lockb
+
+# Build outputs
+dist
+dist-ssr
+.output
+build
+out
+
+# Development
+.vinxi
+.nitro
+*.local
+
+# TanStack
+.tanstack/**
+
+# Wrangler / Cloudflare
+.wrangler/
+.dev.vars
+.env.local
+.env.*.local
+
 # Logs
 logs
 *.log
@@ -7,22 +33,11 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-.output
-.vinxi
-.tanstack/**
-.nitro
-*.local
-
-# Wrangler / Cloudflare
-.wrangler/
-.dev.vars
-
-# Editor directories and files
+# IDE & Editor
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
 .idea
 .DS_Store
 *.suo
@@ -30,6 +45,18 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local workspace metadata
+.workspace/
+
+# Testing
+coverage
+.nyc_output
 
 # Local workspace metadata
 .workspace/
