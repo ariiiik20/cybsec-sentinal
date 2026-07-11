@@ -7,11 +7,13 @@ Your Sentinel AI project is now **fully set up and running** with a clean, profe
 ### Current Status
 
 ✅ **Development Server Running**
+
 - URL: http://localhost:8080/
 - Network: http://10.239.52.236:8080/
 - Status: Active and serving the dashboard
 
 ✅ **Project Structure Organized**
+
 ```
 src/
 ├── pages/          # Route components (formerly routes/)
@@ -25,6 +27,7 @@ src/
 ```
 
 ✅ **Build System Configured**
+
 - Vite 7.3.2 with HMR (hot module reloading)
 - TanStack Router v1 for file-based routing
 - TypeScript 5.8.3 with strict mode
@@ -32,6 +35,7 @@ src/
 - Path alias configured: `@/` → `./src/`
 
 ✅ **Git Repository Ready**
+
 - Initialized with initial commit (77 files, 18KB+)
 - GitHub CLI authenticated and ready to push
 - .gitignore configured with comprehensive patterns
@@ -57,27 +61,29 @@ npm run lint
 
 ## 📁 Folder Organization
 
-| Folder | Contents | Purpose |
-|--------|----------|---------|
-| `src/pages/` | `__root.tsx`, `index.tsx`, `dashboard.tsx`, etc. | Page/route components (maps to URLs) |
-| `src/components/ui/` | `button.tsx`, `card.tsx`, etc. (50+ components) | Base UI building blocks from shadcn/ui |
-| `src/components/sentinel/` | `AppShell.tsx`, `PostureGauge.tsx`, etc. | Domain-specific security components |
-| `src/hooks/` | `use-mobile.tsx` | Custom React hooks |
-| `src/lib/` | `mock-data.ts`, `utils.ts` | Utility functions and helpers |
-| `src/styles/` | `globals.css` | Global CSS and Tailwind configuration |
-| `src/types/` | TypeScript definitions | Shared types and interfaces |
-| `src/constants/` | App constants | Static configuration values |
-| `public/` | Static assets | Images, icons, other assets |
-| `config/` | Config file backups | Reference copies of configuration |
+| Folder                     | Contents                                         | Purpose                                |
+| -------------------------- | ------------------------------------------------ | -------------------------------------- |
+| `src/pages/`               | `__root.tsx`, `index.tsx`, `dashboard.tsx`, etc. | Page/route components (maps to URLs)   |
+| `src/components/ui/`       | `button.tsx`, `card.tsx`, etc. (50+ components)  | Base UI building blocks from shadcn/ui |
+| `src/components/sentinel/` | `AppShell.tsx`, `PostureGauge.tsx`, etc.         | Domain-specific security components    |
+| `src/hooks/`               | `use-mobile.tsx`                                 | Custom React hooks                     |
+| `src/lib/`                 | `mock-data.ts`, `utils.ts`                       | Utility functions and helpers          |
+| `src/styles/`              | `globals.css`                                    | Global CSS and Tailwind configuration  |
+| `src/types/`               | TypeScript definitions                           | Shared types and interfaces            |
+| `src/constants/`           | App constants                                    | Static configuration values            |
+| `public/`                  | Static assets                                    | Images, icons, other assets            |
+| `config/`                  | Config file backups                              | Reference copies of configuration      |
 
 ## 📝 File Organization
 
 ### Entry Points
+
 - **`index.html`** - HTML entry point for Vite
 - **`src/main.tsx`** - React DOM mount and application initialization
 - **`src/router.tsx`** - TanStack Router configuration and root component
 
 ### Key Files
+
 - **`vite.config.ts`** - Build and dev server configuration (at project root)
 - **`tsconfig.json`** - TypeScript configuration
 - **`src/routeTree.gen.ts`** - Auto-generated route tree (DO NOT edit manually)
@@ -86,6 +92,7 @@ npm run lint
 ## 🔗 URL Routes
 
 Once dev server is running, access these routes:
+
 - `/` - Home page
 - `/dashboard` - Main dashboard
 - `/vulnerabilities` - Vulnerability management
@@ -98,6 +105,7 @@ Once dev server is running, access these routes:
 ## 💡 Usage Examples
 
 ### Import Components
+
 ```typescript
 // Use @ alias for cleaner imports
 import { Button } from "@/components/ui/button";
@@ -107,11 +115,13 @@ import { formatVulnerability } from "@/lib/utils";
 ```
 
 ### Create New Pages
+
 1. Create file: `src/pages/newpage.tsx`
 2. TanStack Router auto-generates route in `routeTree.gen.ts`
 3. Access at: `/newpage`
 
 ### Add New Components
+
 ```
 src/components/
 ├── ui/           # UI components (use for buttons, cards, etc.)
@@ -121,9 +131,11 @@ src/components/
 ## 🔧 Development Workflow
 
 1. **Start Dev Server**
+
    ```bash
    npm run dev
    ```
+
    - Changes auto-reload via HMR
    - Errors show in browser console
 
@@ -133,9 +145,11 @@ src/components/
    - Import using `@/` alias
 
 3. **Build for Production**
+
    ```bash
    npm run build
    ```
+
    - Creates `dist/` folder with optimized bundles
    - Ready to deploy to Cloudflare Workers
 
@@ -195,7 +209,7 @@ src/components/
 ✅ Network monitoring  
 ✅ Multi-agent AI system display  
 ✅ Settings and configuration  
-✅ Modern UI with animations  
+✅ Modern UI with animations
 
 ## 🎯 Architecture Highlights
 

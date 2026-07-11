@@ -1,6 +1,6 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 
-import appCss from "../styles.css?url";
+import appCss from "../styles/globals.css?url";
 
 function NotFoundComponent() {
   return (
@@ -30,7 +30,11 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Sentinel AI — Autonomous Cybersecurity Platform" },
-      { name: "description", content: "Sentinel AI: a multi-agent autonomous security platform that scans, analyzes, exploits, and patches your code in real time." },
+      {
+        name: "description",
+        content:
+          "Sentinel AI: a multi-agent autonomous security platform that scans, analyzes, exploits, and patches your code in real time.",
+      },
       { property: "og:title", content: "Sentinel AI" },
       { property: "og:description", content: "Autonomous cybersecurity command center." },
       { property: "og:type", content: "website" },

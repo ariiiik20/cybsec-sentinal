@@ -1,10 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Terminal, Network, Cpu, ShieldCheck, FileCode, Send, CheckCircle2, Sparkles } from "lucide-react";
+import {
+  Terminal,
+  Network,
+  Cpu,
+  ShieldCheck,
+  FileCode,
+  Send,
+  CheckCircle2,
+  Sparkles,
+} from "lucide-react";
 import { AppShell } from "@/components/sentinel/AppShell";
 import { SeverityBadge } from "@/components/sentinel/SeverityBadge";
-import { cveFeed } from "@/lib/mock-data";
+import { CveItem } from "@/types";
+import { fetchCves, askAgent, applyFixAgent } from "@/lib/api-client";
 
 export const Route = createFileRoute("/agents")({
   head: () => ({ meta: [{ title: "Agents — Sentinel AI" }] }),
@@ -45,8 +55,12 @@ app.get("/search", async (req, res) => {
 function Agents() {
   const [tab, setTab] = useState<"scanner" | "intel" | "exploit" | "fix">("scanner");
   const [patched, setPatched] = useState(false);
+  const [cves, setCves] = useState<CveItem[]>([]);
   const [chat, setChat] = useState<{ role: "user" | "ai"; text: string }[]>([
-    { role: "ai", text: "I've identified a SQL injection in /search. Want me to walk through how an attacker would exploit it?" },
+    {
+      role: "ai",
+      text: "I've identified a SQL injection in /search. Want me to walk through how an attacker would exploit it?",
+    },
   ]);
   const [input, setInput] = useState("");
 
@@ -57,12 +71,30 @@ function Agents() {
     { id: "fix", icon: ShieldCheck, label: "Fix" },
   ] as const;
 
+  useEffect(() => {
+    fetchCves().then(setCves).catch(console.error);
+  }, []);
+
+  const handleApplyPatch = async () => {
+    try {
+      // The demo vulnerability for SQL injection has ID "V-005"
+      const res = await applyFixAgent("V-005");
+      if (res.success) {
+        setPatched(true);
+      }
+    } catch (e) {
+      console.error("Failed to apply patch:", e);
+    }
+  };
+
   return (
     <AppShell>
       <div className="space-y-6">
         <div className="flex items-end justify-between">
           <div>
-            <div className="text-[11px] uppercase tracking-widest text-muted-foreground">CrewAI Pipeline</div>
+            <div className="text-[11px] uppercase tracking-widest text-muted-foreground">
+              CrewAI Pipeline
+            </div>
             <h1 className="mt-1 text-2xl font-bold">Multi-agent dashboard</h1>
           </div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -77,17 +109,18 @@ function Agents() {
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`relative flex items-center gap-3 rounded-lg border px-4 py-3 text-left transition ${
-                tab === t.id
+              className={`relative flex items-center gap-3 rounded-lg border px-4 py-3 text-left transition ${tab === t.id
                   ? "border-primary/50 bg-card neon-glow"
                   : "border-border bg-card/40 hover:bg-card"
-              }`}
+                }`}
             >
               <div className="grid h-8 w-8 place-items-center rounded-md bg-background border border-border">
                 <t.icon className="h-4 w-4 text-primary" />
               </div>
               <div>
-                <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Step {i + 1}</div>
+                <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
+                  Step {i + 1}
+                </div>
                 <div className="text-sm font-semibold">{t.label}</div>
               </div>
               <span className="ml-auto h-2 w-2 rounded-full bg-primary animate-pulse" />
@@ -106,12 +139,16 @@ function Agents() {
               {fileTree.map((f, i) => (
                 <motion.div
                   key={f.path}
-                  initial={{ opacity: 0, x: -6 }}
+                  initial={false}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.04 }}
                   className={`flex items-center gap-3 rounded px-2 py-1 ${f.flag ? "bg-destructive/10" : "hover:bg-card/40"}`}
                 >
-                  <span className={f.kind === "dir" ? "text-[var(--neon-soft)]" : "text-muted-foreground"}>
+                  <span
+                    className={
+                      f.kind === "dir" ? "text-[var(--neon-soft)]" : "text-muted-foreground"
+                    }
+                  >
                     {f.kind === "dir" ? "▸" : "·"}
                   </span>
                   <span className="text-foreground">{f.path}</span>
@@ -133,7 +170,7 @@ function Agents() {
               <span className="text-[11px] text-muted-foreground">refreshed 12s ago</span>
             </div>
             <div className="mt-4 space-y-2">
-              {cveFeed.map((c, i) => (
+              {cves.map((c, i) => (
                 <motion.div
                   key={c.id}
                   initial={{ opacity: 0, y: 8 }}
@@ -154,6 +191,11 @@ function Agents() {
                   </div>
                 </motion.div>
               ))}
+              {cves.length === 0 && (
+                <div className="py-8 text-center text-xs text-muted-foreground">
+                  Loading global threat database...
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -165,11 +207,10 @@ function Agents() {
               {chat.map((m, i) => (
                 <div key={i} className={`flex ${m.role === "user" ? "justify-end" : ""}`}>
                   <div
-                    className={`max-w-[80%] rounded-lg px-3 py-2 text-sm ${
-                      m.role === "user"
+                    className={`max-w-[80%] rounded-lg px-3 py-2 text-sm ${m.role === "user"
                         ? "bg-primary text-primary-foreground"
                         : "bg-card border border-border"
-                    }`}
+                      }`}
                   >
                     {m.text}
                   </div>
@@ -177,20 +218,22 @@ function Agents() {
               ))}
             </div>
             <form
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
                 if (!input.trim()) return;
-                setChat((c) => [...c, { role: "user", text: input }]);
+                const prompt = input;
+                setChat((c) => [...c, { role: "user", text: prompt }]);
                 setInput("");
-                setTimeout(() => {
+                try {
+                  const res = await askAgent(prompt);
+                  setChat((c) => [...c, { role: "ai", text: res.text }]);
+                } catch (err) {
+                  console.error(err);
                   setChat((c) => [
                     ...c,
-                    {
-                      role: "ai",
-                      text: "Step 1: attacker submits q=' OR 1=1-- which makes WHERE always true, dumping every row. Step 2: with UNION SELECT they exfiltrate the users table including bcrypt hashes. Mitigation: parameterize via the query builder — see the Fix Agent panel.",
-                    },
+                    { role: "ai", text: "Sorry, I lost connection to the Exploit analyst agent." },
                   ]);
-                }, 700);
+                }
               }}
               className="mt-3 flex gap-2"
             >
@@ -210,16 +253,23 @@ function Agents() {
         {tab === "fix" && (
           <div className="glass rounded-xl p-5">
             <div className="flex items-center justify-between">
-              <div className="text-sm font-semibold">AI-generated patch · /search SQL injection</div>
+              <div className="text-sm font-semibold">
+                AI-generated patch · /search SQL injection
+              </div>
               <motion.button
                 whileTap={{ scale: 0.96 }}
-                onClick={() => setPatched(true)}
+                onClick={handleApplyPatch}
                 disabled={patched}
-                className={`flex items-center gap-2 rounded-md px-4 py-1.5 text-xs font-semibold transition ${
-                  patched ? "bg-primary/30 text-primary" : "bg-primary text-primary-foreground neon-glow"
-                }`}
+                className={`flex items-center gap-2 rounded-md px-4 py-1.5 text-xs font-semibold transition ${patched
+                    ? "bg-primary/30 text-primary"
+                    : "bg-primary text-primary-foreground neon-glow"
+                  }`}
               >
-                {patched ? <CheckCircle2 className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" />}
+                {patched ? (
+                  <CheckCircle2 className="h-4 w-4" />
+                ) : (
+                  <ShieldCheck className="h-4 w-4" />
+                )}
                 {patched ? "Patch applied" : "Apply patch"}
               </motion.button>
             </div>
@@ -238,7 +288,10 @@ function CodeBlock({ title, code, tone }: { title: string; code: string; tone: "
   const color = tone === "good" ? "var(--neon)" : "var(--critical)";
   return (
     <div className="rounded-lg border border-border bg-background/60 overflow-hidden">
-      <div className="flex items-center justify-between border-b border-border px-3 py-1.5 text-[11px] uppercase tracking-widest" style={{ color }}>
+      <div
+        className="flex items-center justify-between border-b border-border px-3 py-1.5 text-[11px] uppercase tracking-widest"
+        style={{ color }}
+      >
         <span>{title}</span>
         <span className="terminal text-muted-foreground">.ts</span>
       </div>

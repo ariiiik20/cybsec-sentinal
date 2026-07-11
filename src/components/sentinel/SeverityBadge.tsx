@@ -3,7 +3,8 @@ import type { Severity } from "@/lib/mock-data";
 const styles: Record<Severity, string> = {
   Critical: "bg-destructive/15 text-destructive border-destructive/40",
   High: "bg-[color-mix(in_oklab,var(--warn)_18%,transparent)] text-[var(--warn)] border-[color-mix(in_oklab,var(--warn)_40%,transparent)]",
-  Medium: "bg-[color-mix(in_oklab,var(--info)_15%,transparent)] text-[var(--info)] border-[color-mix(in_oklab,var(--info)_40%,transparent)]",
+  Medium:
+    "bg-[color-mix(in_oklab,var(--info)_15%,transparent)] text-[var(--info)] border-[color-mix(in_oklab,var(--info)_40%,transparent)]",
   Low: "bg-primary/10 text-primary border-primary/30",
 };
 

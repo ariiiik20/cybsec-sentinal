@@ -54,7 +54,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         <nav className="p-2 space-y-1">
           {nav.map((item) => {
             const Icon = item.icon;
-            const active = path === item.to || (item.to !== "/dashboard" && path.startsWith(item.to));
+            const active =
+              path === item.to || (item.to !== "/dashboard" && path.startsWith(item.to));
             return (
               <Link
                 key={item.to}
@@ -89,8 +90,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {!collapsed && (
           <div className="absolute bottom-3 left-3 right-3 rounded-md border border-border bg-card/60 p-3 text-xs">
             <div className="flex items-center gap-2 text-muted-foreground">
-              <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
-              4 agents online
+              <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />4 agents online
             </div>
             <div className="mt-1 text-muted-foreground">CPU 18% · Mem 1.2 GB</div>
           </div>

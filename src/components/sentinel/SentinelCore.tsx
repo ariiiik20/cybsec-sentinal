@@ -1,3 +1,6 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 interface Props {
@@ -10,10 +13,34 @@ interface Props {
  * Pulses when `active` (scan in progress).
  */
 export function SentinelCore({ active = true, size = 360 }: Props) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [computedSize, setComputedSize] = useState<number>(size);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const el = containerRef.current;
+    const compute = () => {
+      const w = el.clientWidth || Math.min(window.innerWidth, size);
+      const s = Math.min(size, Math.max(120, Math.floor(w)));
+      setComputedSize(s);
+    };
+    compute();
+    const ro = new ResizeObserver(() => compute());
+    ro.observe(el);
+    window.addEventListener("resize", compute);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", compute);
+    };
+  }, [size]);
+
+  const s = computedSize;
+
   return (
     <div
+      ref={containerRef}
       className="relative flex items-center justify-center"
-      style={{ width: size, height: size, perspective: 1200 }}
+      style={{ width: s, height: s, perspective: 1200 }}
     >
       {/* Outer glow halo */}
       <div
@@ -25,10 +52,7 @@ export function SentinelCore({ active = true, size = 360 }: Props) {
       />
 
       {/* Rotating wireframe rings */}
-      <div
-        className="absolute inset-0 animate-spin-slow"
-        style={{ transformStyle: "preserve-3d" }}
-      >
+      <div className="absolute inset-0 animate-spin-slow" style={{ transformStyle: "preserve-3d" }}>
         {[0, 60, 120].map((deg) => (
           <div
             key={deg}
@@ -70,11 +94,12 @@ export function SentinelCore({ active = true, size = 360 }: Props) {
       >
         {Array.from({ length: 12 }).map((_, i) => {
           const a = (i / 12) * Math.PI * 2;
-          const x = Math.cos(a) * 70;
-          const y = Math.sin(a) * 70;
           const a2 = ((i + 5) / 12) * Math.PI * 2;
-          const x2 = Math.cos(a2) * 70;
-          const y2 = Math.sin(a2) * 70;
+          const round = (n: number) => Number(n.toFixed(6));
+          const x = round(Math.cos(a) * 70);
+          const y = round(Math.sin(a) * 70);
+          const x2 = round(Math.cos(a2) * 70);
+          const y2 = round(Math.sin(a2) * 70);
           return (
             <line
               key={i}
@@ -90,11 +115,12 @@ export function SentinelCore({ active = true, size = 360 }: Props) {
         })}
         {Array.from({ length: 12 }).map((_, i) => {
           const a = (i / 12) * Math.PI * 2;
+          const round = (n: number) => Number(n.toFixed(6));
           return (
             <circle
               key={i}
-              cx={Math.cos(a) * 70}
-              cy={Math.sin(a) * 70}
+              cx={round(Math.cos(a) * 70)}
+              cy={round(Math.sin(a) * 70)}
               r={2}
               fill="var(--neon)"
             />

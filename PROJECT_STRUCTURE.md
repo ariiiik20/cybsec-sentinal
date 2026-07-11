@@ -1,6 +1,7 @@
 # Sentinel AI - Project Structure
 
 ## Overview
+
 Clean, organized folder structure for the Sentinel AI security monitoring dashboard.
 
 ## Directory Layout
@@ -75,39 +76,54 @@ sentinel-ai/
 ## Key Folders Explained
 
 ### `/config`
+
 Contains all configuration files for build tools and linters:
+
 - TypeScript, Vite, ESLint, and UI component configurations
 
 ### `/public`
+
 Static assets that don't go through the build process:
+
 - Images, favicons, and other static files
 
 ### `/src/pages`
+
 Page components that correspond to routes (formerly `/src/routes`):
+
 - Each file becomes a route
 - Use TanStack Router conventions
 
 ### `/src/components`
+
 Reusable components organized by type:
+
 - **ui/**: Base UI components from shadcn/ui
 - **sentinel/**: Domain-specific security monitoring components
 
 ### `/src/hooks`
+
 Custom React hooks for shared component logic
 
 ### `/src/lib`
+
 Utility functions and helper modules:
+
 - `utils.ts`: General-purpose utilities
 - `mock-data.ts`: Development mock data
 
 ### `/src/styles`
+
 Global CSS and styling:
+
 - Tailwind CSS and global theme styles
 
 ### `/src/types`
+
 Shared TypeScript type definitions and interfaces
 
 ### `/src/constants`
+
 Application-wide constants and configuration values
 
 ## Build & Development

@@ -1,6 +1,12 @@
 import { motion } from "framer-motion";
 
-export function PostureGauge({ value, label = "Security Posture" }: { value: number; label?: string }) {
+export function PostureGauge({
+  value,
+  label = "Security Posture",
+}: {
+  value: number;
+  label?: string;
+}) {
   const v = Math.max(0, Math.min(100, value));
   const r = 56;
   const c = 2 * Math.PI * r;
@@ -28,7 +34,9 @@ export function PostureGauge({ value, label = "Security Posture" }: { value: num
       </svg>
       <div className="absolute inset-0 grid place-items-center text-center">
         <div>
-          <div className="text-3xl font-bold" style={{ color }}>{v}</div>
+          <div className="text-3xl font-bold" style={{ color }}>
+            {v}
+          </div>
           <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{label}</div>
         </div>
       </div>

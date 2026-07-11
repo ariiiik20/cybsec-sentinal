@@ -61,21 +61,21 @@ sentinel-ai/
 ✅ **Constants** - Added `src/constants/` folder for app constants  
 ✅ **Updated Imports** - Fixed all route references and CSS imports  
 ✅ **Path Alias** - Configured `@` alias for clean imports: `@/components/ui`  
-✅ **Enhanced .gitignore** - Comprehensive ignore rules for dev/build files  
+✅ **Enhanced .gitignore** - Comprehensive ignore rules for dev/build files
 
 ## File Organization Benefits
 
-| Folder | Purpose |
-|--------|---------|
-| `pages/` | Page components that map to routes (formerly `routes/`) |
-| `components/ui/` | Reusable UI building blocks from shadcn/ui |
-| `components/sentinel/` | Domain-specific components for security features |
-| `hooks/` | Custom React hooks for shared logic |
-| `lib/` | Utility functions and helpers |
-| `styles/` | Global CSS and theming |
-| `types/` | Shared TypeScript interfaces and types |
-| `constants/` | Application-wide constants and config values |
-| `public/` | Static assets (images, icons, etc.) |
+| Folder                 | Purpose                                                 |
+| ---------------------- | ------------------------------------------------------- |
+| `pages/`               | Page components that map to routes (formerly `routes/`) |
+| `components/ui/`       | Reusable UI building blocks from shadcn/ui              |
+| `components/sentinel/` | Domain-specific components for security features        |
+| `hooks/`               | Custom React hooks for shared logic                     |
+| `lib/`                 | Utility functions and helpers                           |
+| `styles/`              | Global CSS and theming                                  |
+| `types/`               | Shared TypeScript interfaces and types                  |
+| `constants/`           | Application-wide constants and config values            |
+| `public/`              | Static assets (images, icons, etc.)                     |
 
 ## Development Workflow
 
@@ -98,12 +98,14 @@ npm preview            # Preview production build
 ## Import Examples
 
 ### Before
+
 ```typescript
 import { Button } from "../components/ui/button";
 import { AppShell } from "../components/sentinel/AppShell";
 ```
 
 ### After
+
 ```typescript
 import { Button } from "@/components/ui/button";
 import { AppShell } from "@/components/sentinel/AppShell";
@@ -112,6 +114,7 @@ import { AppShell } from "@/components/sentinel/AppShell";
 ## Next Steps
 
 1. **Run dev server** to verify everything works:
+
    ```bash
    npm run dev
    ```
